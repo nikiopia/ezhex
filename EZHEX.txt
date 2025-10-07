@@ -1,0 +1,63 @@
+"0123456789ABCDEF"→Str1
+Menu("EZHEX","HEX -> DEC",L1,"DEC -> HEX",L2,"QUIT",L3)
+Lbl L3
+Stop
+Lbl L1
+0→M
+Goto L4
+Lbl L2
+1→M
+Goto L4
+Lbl L4
+If M=0
+Then
+16→P
+10→D
+Else
+10→P
+16→D
+End
+Input Str2
+length(Str2)→L
+If M=0
+Then
+8→X
+Else
+10→X
+End
+If L>X
+Then
+Stop
+End
+0→V
+For(I,1,L,1)
+0→F
+1→J
+0→E
+While (J≤P) and (E=0)
+If (sub(Str2,I,1))=(sub(Str1,J,1))
+Then
+1→F
+(V*P)→V
+(V+J-1)→V
+1→E
+End
+(J+1)→J
+End
+If F=0
+Then
+Stop
+End
+End
+" "→Str3
+While V≠0
+(remainder(V,D)+1)→G
+(sub(Str1,G,1))→Str4
+(Str4+Str3)→Str3
+(int(V/D))→V
+End
+ClrHome
+Disp "INPUT:"
+Disp Str2
+Disp "OUTPUT:"
+Disp Str3
